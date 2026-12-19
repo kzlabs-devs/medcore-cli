@@ -1,0 +1,27 @@
+[package]
+name = "medcore-cli"
+version = "1.0.0"
+edition = "2021"
+description = "100% offline biomedical terminal assistant in Rust powered by Ollama and MedGemma 2."
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1.43", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", features = ["json", "stream"] }
+crossterm = "0.28"
+futures-util = "0.3"
+pulldown-cmark = { version = "0.13", default-features = false }
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+unicode-width = "0.2"
+uuid = { version = "1", features = ["v4"] }
+dirs = "5"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_UI_Shell",
+] }

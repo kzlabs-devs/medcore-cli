@@ -1,0 +1,7 @@
+/target/
+.medcore/
+*.exe
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
